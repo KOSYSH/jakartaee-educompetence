@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Comptes', 'comptes', ~{::section})}">
+<section>
+    <header class="page-header">
+        <h1>Comptes</h1>
+        <a class="btn btn-primary" th:href="@{/comptes/nouveau}">Ajouter un compte</a>
+    </header>
+    <div class="panel table-responsive">
+        <table class="table align-middle">
+            <caption class="visually-hidden">Comptes et droits d’accès</caption>
+            <thead><tr><th scope="col">Identifiant</th><th scope="col">Rôle</th>
+                <th scope="col">État</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+            <tr th:each="compte : ${comptes}">
+                <th scope="row" th:text="${compte.username}"></th>
+                <td th:text="${compte.role.name() == 'ADMIN' ? 'Administrateur' : 'Enseignant'}"></td>
+                <td th:text="${compte.active ? 'Actif' : 'Désactivé'}"></td>
+                <td><a th:href="@{/comptes/{id}/modifier(id=${compte.id})}"
+                       th:attr="aria-label=|Modifier ${compte.username}|">Modifier</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</html>

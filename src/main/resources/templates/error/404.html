@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Page introuvable', '', ~{::section})}">
+<section>
+    <header class="page-header"><h1>Page introuvable</h1></header>
+    <p th:text="${message ?: 'Cette page est introuvable.'}"></p>
+    <a class="btn btn-primary" th:href="@{/}">Revenir au tableau de bord</a>
+</section>
+</html>

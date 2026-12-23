@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(${identifiant == null ? 'Ajouter un apprenant' : 'Modifier l’apprenant'}, 'apprenants', ~{::section})}">
+<section>
+    <a class="back-link" th:href="@{/apprenants}">← Apprenants</a>
+    <header class="page-header"><h1 th:text="${identifiant == null ? 'Ajouter un apprenant' : 'Modifier l’apprenant'}"></h1></header>
+    <form class="panel form-panel" method="post" th:object="${apprenantForm}"
+          th:action="${identifiant == null} ? @{/apprenants} : @{/apprenants/{id}/modifier(id=${identifiant})}">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="nom">Nom</label>
+                <input class="form-control" th:field="*{nom}" th:errorclass="is-invalid" required maxlength="100"
+                       th:attr="aria-invalid=${#fields.hasErrors('nom')},aria-describedby=${#fields.hasErrors('nom')} ? 'nom-error' : null">
+                <div class="invalid-feedback" id="nom-error" th:errors="*{nom}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="prenom">Prénom</label>
+                <input class="form-control" th:field="*{prenom}" th:errorclass="is-invalid" required maxlength="100"
+                       th:attr="aria-invalid=${#fields.hasErrors('prenom')},aria-describedby=${#fields.hasErrors('prenom')} ? 'prenom-error' : null">
+                <div class="invalid-feedback" id="prenom-error" th:errors="*{prenom}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="email">Adresse électronique</label>
+                <input type="email" class="form-control" th:field="*{email}" th:errorclass="is-invalid" required maxlength="254"
+                       th:attr="aria-invalid=${#fields.hasErrors('email')},aria-describedby=${#fields.hasErrors('email')} ? 'email-error' : null">
+                <div class="invalid-feedback" id="email-error" th:errors="*{email}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="filiere">Filière</label>
+                <input class="form-control" th:field="*{filiere}" th:errorclass="is-invalid" required maxlength="120"
+                       th:attr="aria-invalid=${#fields.hasErrors('filiere')},aria-describedby=${#fields.hasErrors('filiere')} ? 'filiere-error' : null">
+                <div class="invalid-feedback" id="filiere-error" th:errors="*{filiere}"></div>
+            </div>
+        </div>
+        <div class="form-actions mt-4">
+            <button class="btn btn-primary" type="submit">Enregistrer</button>
+            <a class="btn btn-outline-primary" th:href="@{/apprenants}">Annuler</a>
+        </div>
+    </form>
+</section>
+</html>

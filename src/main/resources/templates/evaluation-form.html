@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Nouvelle évaluation', 'evaluations', ~{::section})}">
+<section>
+    <header class="page-header"><h1>Nouvelle évaluation</h1></header>
+    <div class="alert alert-info" th:if="${apprenants.isEmpty() or competences.isEmpty()}">
+        Pour enregistrer une évaluation, il faut un apprenant et une compétence.
+        <a th:if="${apprenants.isEmpty()}" th:href="@{/apprenants/nouveau}">Ajouter un apprenant</a>
+        <a th:if="${competences.isEmpty()}" th:href="@{/competences/nouvelle}">Ajouter une compétence</a>
+    </div>
+    <form class="panel form-panel" method="post" th:object="${evaluationForm}" th:action="@{/evaluations}">
+        <div class="alert alert-danger" role="alert" th:if="${#fields.hasGlobalErrors()}">
+            <p class="mb-0" th:each="message : ${#fields.globalErrors()}" th:text="${message}"></p>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="apprenantId">Apprenant</label>
+                <select class="form-select" th:field="*{apprenantId}" th:errorclass="is-invalid" required
+                        th:attr="aria-invalid=${#fields.hasErrors('apprenantId')},aria-describedby=${#fields.hasErrors('apprenantId')} ? 'apprenant-error' : null">
+                    <option value="">Choisir un apprenant</option>
+                    <option th:each="a : ${apprenants}" th:value="${a.id}" th:text="|${a.nomComplet} · ${a.filiere}|"></option>
+                </select>
+                <div class="invalid-feedback" id="apprenant-error" th:errors="*{apprenantId}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="competenceId">Compétence</label>
+                <select class="form-select" th:field="*{competenceId}" th:errorclass="is-invalid" required
+                        th:attr="aria-invalid=${#fields.hasErrors('competenceId')},aria-describedby=${#fields.hasErrors('competenceId')} ? 'competence-error' : null">
+                    <option value="">Choisir une compétence</option>
+                    <option th:each="c : ${competences}" th:value="${c.id}"
+                            th:text="|${c.code} · ${c.libelle} (${c.niveauAttendu}/4 attendu)|"></option>
+                </select>
+                <div class="invalid-feedback" id="competence-error" th:errors="*{competenceId}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="niveauObtenu">Niveau obtenu</label>
+                <select class="form-select" th:field="*{niveauObtenu}" th:errorclass="is-invalid" required
+                        th:attr="aria-invalid=${#fields.hasErrors('niveauObtenu')},aria-describedby=${#fields.hasErrors('niveauObtenu')} ? 'niveau-error' : null">
+                    <option value="">Choisir un niveau</option>
+                    <option th:each="niveau : ${#numbers.sequence(1, 4)}" th:value="${niveau}" th:text="${niveau}"></option>
+                </select>
+                <div class="invalid-feedback" id="niveau-error" th:errors="*{niveauObtenu}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="dateEvaluation">Date de l’évaluation</label>
+                <input class="form-control" type="date" th:field="*{dateEvaluation}" th:errorclass="is-invalid" required
+                       th:attr="aria-invalid=${#fields.hasErrors('dateEvaluation')},aria-describedby=${#fields.hasErrors('dateEvaluation')} ? 'date-error' : null">
+                <div class="invalid-feedback" id="date-error" th:errors="*{dateEvaluation}"></div>
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="commentaire">Commentaire <span class="optional">(facultatif)</span></label>
+                <textarea class="form-control" th:field="*{commentaire}" th:errorclass="is-invalid" rows="4" maxlength="4000"
+                          th:attr="aria-invalid=${#fields.hasErrors('commentaire')},aria-describedby=${#fields.hasErrors('commentaire')} ? 'commentaire-error' : null"></textarea>
+                <div class="invalid-feedback" id="commentaire-error" th:errors="*{commentaire}"></div>
+            </div>
+        </div>
+        <div class="form-actions mt-4">
+            <button class="btn btn-primary" type="submit" th:disabled="${apprenants.isEmpty() or competences.isEmpty()}">Enregistrer l’évaluation</button>
+            <a class="btn btn-outline-primary" th:href="@{/}">Annuler</a>
+        </div>
+    </form>
+</section>
+</html>

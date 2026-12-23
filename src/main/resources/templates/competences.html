@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Compétences', 'competences', ~{::section})}">
+<section>
+    <header class="page-header">
+        <h1>Compétences</h1>
+        <a class="btn btn-primary" th:href="@{/competences/nouvelle}">Ajouter une compétence</a>
+    </header>
+    <div class="panel">
+        <form class="search" method="get" th:action="@{/competences}">
+            <label class="form-label" for="q">Rechercher par code ou libellé</label>
+            <div class="form-actions">
+                <input class="form-control" type="search" id="q" name="q" th:value="${q}">
+                <button class="btn btn-outline-primary" type="submit">Rechercher</button>
+                <a th:if="${!q.isBlank()}" th:href="@{/competences}">Effacer</a>
+            </div>
+        </form>
+        <p class="panel-empty" th:if="${competences.isEmpty()}"
+           th:text="${q.isBlank() ? 'Aucune compétence enregistrée.' : 'Aucune compétence ne correspond à la recherche.'}"></p>
+        <div class="table-responsive" th:unless="${competences.isEmpty()}">
+            <table class="table align-middle">
+                <caption class="visually-hidden">Référentiel des compétences</caption>
+                <thead><tr><th scope="col">Code</th><th scope="col">Compétence</th>
+                    <th scope="col" class="score">Attendu / 4</th></tr></thead>
+                <tbody>
+                <tr th:each="competence : ${competences}">
+                    <td th:text="${competence.code}"></td>
+                    <th scope="row"><a th:href="@{/competences/{id}(id=${competence.id})}"
+                                       th:text="${competence.libelle}"></a></th>
+                    <td class="score" th:text="${competence.niveauAttendu}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</html>

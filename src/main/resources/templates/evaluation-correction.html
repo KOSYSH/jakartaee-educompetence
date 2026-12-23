@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Modifier l’évaluation', 'evaluations', ~{::section})}">
+<section>
+    <a class="back-link" th:href="@{/apprenants/{id}/progression(id=${evaluation.apprenantId})}">← Progression</a>
+    <header class="page-header">
+        <div>
+            <h1>Modifier l’évaluation</h1>
+            <p th:text="|${evaluation.nom} · ${evaluation.competence}|"></p>
+        </div>
+    </header>
+    <form class="panel form-panel" method="post" th:object="${correctionEvaluationForm}"
+          th:action="@{/evaluations/{id}/modifier(id=${evaluation.id})}">
+        <ul class="alert alert-danger ps-4" role="alert" th:if="${#fields.hasAnyErrors()}">
+            <li th:each="erreur : ${#fields.allErrors()}" th:text="${erreur}"></li>
+        </ul>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="niveau">Niveau obtenu</label>
+                <select class="form-select" th:field="*{niveau}" th:errorclass="is-invalid" required>
+                    <option th:each="valeur : ${#numbers.sequence(1, 4)}" th:value="${valeur}" th:text="${valeur}"></option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="date">Date de l’évaluation</label>
+                <input type="date" class="form-control" th:field="*{date}" th:errorclass="is-invalid" required>
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="commentaire">Commentaire <span class="optional">(facultatif)</span></label>
+                <textarea class="form-control" th:field="*{commentaire}" th:errorclass="is-invalid" rows="4" maxlength="4000"></textarea>
+            </div>
+        </div>
+        <div class="form-actions mt-4">
+            <button type="submit" class="btn btn-primary">Enregistrer la modification</button>
+            <a class="btn btn-outline-primary" th:href="@{/apprenants/{id}/progression(id=${evaluation.apprenantId})}">Annuler</a>
+        </div>
+    </form>
+</section>
+</html>

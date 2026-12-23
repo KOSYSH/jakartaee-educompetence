@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Progression', 'apprenants', ~{::section})}">
+<section>
+    <a class="back-link" th:href="@{/apprenants/{id}(id=${progression.apprenant.id})}">← Fiche apprenant</a>
+    <header class="page-header">
+        <div>
+            <h1 th:text="${progression.apprenant.nomComplet}"></h1>
+            <p th:text="${progression.apprenant.filiere}"></p>
+        </div>
+        <div class="form-actions">
+            <a class="btn btn-outline-primary" th:href="@{/apprenants/{id}/rapport.pdf(id=${progression.apprenant.id})}">Exporter le PDF</a>
+            <a class="btn btn-primary" th:href="@{/evaluations/nouvelle(apprenantId=${progression.apprenant.id})}">Nouvelle évaluation</a>
+        </div>
+    </header>
+    <div class="panel mb-4">
+        <div class="panel-heading progression-heading">
+            <h2>Bilan actuel</h2>
+            <p class="bilan-moyenne">Moyenne de maîtrise <strong th:text="${progression.moyenne == null ? 'Non évalué' : #numbers.formatDecimal(progression.moyenne, 1, 2, 'COMMA') + ' / 4'}"></strong></p>
+        </div>
+        <p class="panel-empty" th:if="${progression.bilan.isEmpty()}">Aucune compétence dans le référentiel.</p>
+        <div class="table-responsive" th:unless="${progression.bilan.isEmpty()}">
+            <table class="table align-middle bilan-table">
+                <caption class="visually-hidden">Dernier résultat par compétence</caption>
+                <thead><tr><th scope="col">Compétence</th><th scope="col" class="score">Attendu / 4</th>
+                    <th scope="col" class="score">Obtenu / 4</th><th class="bilan-statut" scope="col">Bilan</th></tr></thead>
+                <tbody>
+                <tr th:each="ligne : ${progression.bilan}" th:classappend="${ligne.sousObjectif} ? 'ligne-ecart'">
+                    <th scope="row">
+                        <a th:href="@{/apprenants/{id}/progression(id=${progression.apprenant.id},competenceId=${ligne.competence.id})} + '#historique'"
+                           th:text="${ligne.competence.libelle}"></a>
+                        <small class="d-block secondary-line" th:text="${ligne.competence.code}"></small>
+                        <span class="mobile-resultat" th:insert="~{:: statut}"></span>
+                    </th>
+                    <td class="score" th:text="${ligne.competence.niveauAttendu}"></td>
+                    <td class="score">
+                        <span th:text="${ligne.niveauObtenu == null ? '—' : ligne.niveauObtenu}"></span>
+                        <span class="echelle-maitrise" aria-hidden="true" th:if="${ligne.niveauObtenu != null}">
+                            <span th:each="palier : ${#numbers.sequence(1, 4)}"
+                                  th:classappend="${palier <= ligne.niveauObtenu} ? 'acquis'"></span>
+                        </span>
+                    </td>
+                    <td class="bilan-statut"><th:block th:fragment="statut">
+                        <span class="resultat" th:if="${ligne.niveauObtenu == null}">Non évalué</span>
+                        <span class="resultat ecart" th:if="${ligne.sousObjectif}">À renforcer</span>
+                        <span class="resultat atteint" th:if="${ligne.niveauObtenu != null and !ligne.sousObjectif}">Objectif atteint</span>
+                    </th:block></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="panel" id="historique">
+        <div class="panel-heading"><h2>Historique des évaluations</h2></div>
+        <form class="search" method="get" th:action="@{/apprenants/{id}/progression(id=${progression.apprenant.id})} + '#historique'">
+            <label class="form-label" for="competenceId">Filtrer par compétence</label>
+            <div class="form-actions">
+                <select class="form-select" id="competenceId" name="competenceId">
+                    <option value="">Toutes les compétences</option>
+                    <option th:each="item : ${progression.catalogue}" th:value="${item.id}"
+                            th:selected="${item.id == competenceId}" th:text="|${item.code} · ${item.libelle}|"></option>
+                </select>
+                <button type="submit" class="btn btn-outline-primary">Filtrer</button>
+            </div>
+        </form>
+        <figure class="graphique historique-graphique" th:if="${competenceId != null and !progression.historique.isEmpty()}" data-chart="progression">
+            <h3>Évolution du niveau obtenu</h3>
+            <div class="zone-graphique" hidden><canvas role="img" aria-label="Niveaux obtenus au fil des évaluations"></canvas></div>
+            <details open>
+                <summary>Données du graphique</summary>
+                <table class="table">
+                    <thead><tr><th scope="col">Date</th><th scope="col">Niveau / 4</th></tr></thead>
+                    <tbody><tr th:each="item : ${chronologie}"
+                               th:attr="data-label=${#temporals.format(item.date, 'dd/MM/yyyy')},data-value=${item.niveau}">
+                        <th scope="row" th:text="${#temporals.format(item.date, 'dd/MM/yyyy')}"></th>
+                        <td th:text="${item.niveau}"></td>
+                    </tr></tbody>
+                </table>
+            </details>
+        </figure>
+        <p class="panel-empty" th:if="${progression.historique.isEmpty()}">Aucune évaluation pour cette sélection.</p>
+        <div class="table-responsive" th:unless="${progression.historique.isEmpty()}">
+            <table class="table align-top historique-table">
+                <caption class="visually-hidden">Évaluations par date décroissante</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">Évaluation</th>
+                    <th scope="col" class="score">Niveau / 4</th></tr></thead>
+                <tbody>
+                <tr th:each="item : ${progression.historique}">
+                    <td class="date-evaluation" th:text="${#temporals.format(item.date, 'dd/MM/yyyy')}"></td>
+                    <td>
+                        <strong th:text="${item.code}"></strong>
+                        <a class="modification-evaluation" th:href="@{/evaluations/{id}/modifier(id=${item.id})}"
+                           th:attr="aria-label=|Modifier l’évaluation de ${item.code} du ${#temporals.format(item.date, 'dd/MM/yyyy')}|">Modifier</a>
+                        <div class="commentaire preserve-lines" th:if="${!#strings.isEmpty(item.commentaire)}"
+                             th:text="${item.commentaire}"></div>
+                    </td>
+                    <td class="score" th:text="${item.niveau}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script th:if="${competenceId != null}" defer th:src="@{/vendor/chartjs/chart.umd.min.js}"></script>
+    <script th:if="${competenceId != null}" defer th:src="@{/js/indicateurs.js}"></script>
+</section>
+</html>

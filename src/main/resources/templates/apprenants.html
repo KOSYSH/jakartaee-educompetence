@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Apprenants', 'apprenants', ~{::section})}">
+<section>
+    <header class="page-header">
+        <h1>Apprenants</h1>
+        <a class="btn btn-primary" th:href="@{/apprenants/nouveau}">Ajouter un apprenant</a>
+    </header>
+    <div class="panel">
+        <form class="search" method="get" th:action="@{/apprenants}">
+            <label class="form-label" for="q">Rechercher par nom ou prénom</label>
+            <div class="form-actions">
+                <input class="form-control" type="search" id="q" name="q" th:value="${q}">
+                <button class="btn btn-outline-primary" type="submit">Rechercher</button>
+                <a th:if="${!q.isBlank()}" th:href="@{/apprenants}">Effacer</a>
+            </div>
+        </form>
+        <p class="panel-empty" th:if="${apprenants.isEmpty()}"
+           th:text="${q.isBlank() ? 'Aucun apprenant enregistré.' : 'Aucun apprenant ne correspond à la recherche.'}"></p>
+        <div class="table-responsive" th:unless="${apprenants.isEmpty()}">
+            <table class="table align-middle">
+                <caption class="visually-hidden">Liste des apprenants</caption>
+                <thead><tr><th scope="col">Apprenant</th><th scope="col" class="d-none d-md-table-cell">Filière</th>
+                    <th scope="col" class="d-none d-md-table-cell">Adresse électronique</th><th scope="col">Suivi</th></tr></thead>
+                <tbody>
+                <tr th:each="apprenant : ${apprenants}">
+                    <th scope="row">
+                        <a th:href="@{/apprenants/{id}(id=${apprenant.id})}" th:text="${apprenant.nomComplet}"></a>
+                        <small class="d-block d-md-none secondary-line" th:text="${apprenant.filiere}"></small>
+                        <small class="d-block d-md-none secondary-line" th:text="${apprenant.email}"></small>
+                    </th>
+                    <td class="d-none d-md-table-cell" th:text="${apprenant.filiere}"></td>
+                    <td class="d-none d-md-table-cell" th:text="${apprenant.email}"></td>
+                    <td><a th:href="@{/apprenants/{id}/progression(id=${apprenant.id})}"
+                           th:aria-label="|Progression de ${apprenant.nomComplet}|">Progression</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</html>

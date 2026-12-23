@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Connexion', '', ~{::section})}">
+<section>
+    <header class="page-header"><h1>Connexion</h1></header>
+    <form method="post" th:action="@{/login}" class="panel form-panel login-panel">
+        <p class="alert alert-danger" role="alert" th:if="${param.error}">
+            Identifiant ou mot de passe incorrect.
+        </p>
+        <p class="alert alert-success" role="status" th:if="${param.logout}">Vous êtes déconnecté.</p>
+        <p class="alert alert-info" role="status" th:if="${param.session}">Votre compte a changé. Reconnectez-vous.</p>
+        <div class="mb-3">
+            <label class="form-label" for="username">Identifiant</label>
+            <input class="form-control" id="username" name="username" autocomplete="username" required maxlength="60">
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="password">Mot de passe</label>
+            <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary" type="submit">Se connecter</button>
+    </form>
+</section>
+</html>

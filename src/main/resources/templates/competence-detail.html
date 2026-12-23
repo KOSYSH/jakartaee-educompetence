@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(${competence.libelle}, 'competences', ~{::section})}">
+<section>
+    <a class="back-link" th:href="@{/competences}">← Compétences</a>
+    <header class="page-header"><h1 th:text="${competence.libelle}"></h1></header>
+    <div class="panel form-panel">
+        <dl class="detail-list">
+            <dt>Code</dt><dd th:text="${competence.code}"></dd>
+            <dt>Niveau attendu</dt><dd th:text="|${competence.niveauAttendu} / 4|"></dd>
+            <dt>Description</dt><dd class="preserve-lines" th:text="${#strings.defaultString(competence.description, '—')}"></dd>
+        </dl>
+        <div class="form-actions">
+            <a class="btn btn-outline-primary" th:href="@{/competences/{id}/modifier(id=${competence.id})}">Modifier</a>
+            <form method="post" th:action="@{/competences/{id}/supprimer(id=${competence.id})}"
+                  onsubmit="return confirm('Supprimer cette compétence ?')">
+                <button type="submit" class="btn btn-outline-danger">Supprimer</button>
+            </form>
+        </div>
+    </div>
+</section>
+</html>

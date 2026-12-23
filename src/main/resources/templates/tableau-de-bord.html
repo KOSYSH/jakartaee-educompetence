@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Tableau de bord', 'dashboard', ~{::section})}">
+<section>
+    <header class="page-header">
+        <h1>Tableau de bord</h1>
+        <div class="form-actions">
+            <a class="btn btn-outline-primary" th:href="@{/rapports/tableau-de-bord.pdf}">Exporter le PDF</a>
+            <a class="btn btn-primary" th:href="@{/evaluations/nouvelle}">Nouvelle évaluation</a>
+        </div>
+    </header>
+
+    <dl class="registre-totaux" aria-label="Totaux du tableau de bord">
+        <div><dt>Apprenants</dt><dd th:text="${tableau.apprenants}">0</dd></div>
+        <div><dt>Compétences</dt><dd th:text="${tableau.competences}">0</dd></div>
+        <div><dt>Évaluations</dt><dd th:text="${tableau.evaluations}">0</dd></div>
+        <div class="total-ecarts"><dt>Écarts au niveau attendu</dt><dd th:text="${tableau.ecarts}">0</dd></div>
+    </dl>
+
+    <div th:with="kpi=${tableau.indicateurs}">
+        <dl class="registre-totaux indicateurs" aria-label="Indicateurs de maîtrise">
+            <div>
+                <dt>Maîtrise moyenne</dt>
+                <dd th:text="${kpi.moyenne == null ? '—' : #numbers.formatDecimal(kpi.moyenne, 1, 2, 'COMMA') + ' / 4'}"></dd>
+                <small>Dernier résultat de chaque couple évalué</small>
+            </div>
+            <div>
+                <dt>Taux d’atteinte</dt>
+                <dd th:text="${kpi.tauxAtteinte == null ? '—' : #numbers.formatDecimal(kpi.tauxAtteinte, 1, 1, 'COMMA') + ' %'}"></dd>
+                <small th:text="|${kpi.atteints} sur ${kpi.atteints + kpi.sousObjectif} couples évalués|"></small>
+            </div>
+            <div>
+                <dt>Couverture des évaluations</dt>
+                <dd th:text="${kpi.couverture == null ? '—' : #numbers.formatDecimal(kpi.couverture, 1, 1, 'COMMA') + ' %'}"></dd>
+                <small th:text="|${kpi.nonEvalues} couples sans évaluation|"></small>
+            </div>
+        </dl>
+
+        <p class="panel panel-empty mb-4" th:if="${kpi.moyenne == null}">
+            Les graphiques apparaîtront après la première évaluation.
+        </p>
+        <div class="grille-graphiques" th:if="${kpi.moyenne != null}">
+            <figure class="panel graphique" data-chart="distribution">
+                <h2>Répartition des niveaux</h2>
+                <p>Un résultat actuel par apprenant et par compétence évaluée.</p>
+                <div class="zone-graphique" hidden><canvas role="img" aria-label="Effectif des résultats actuels par niveau"></canvas></div>
+                <details open>
+                    <summary>Données du graphique</summary>
+                    <table class="table">
+                        <thead><tr><th scope="col">Niveau</th><th scope="col">Effectif</th></tr></thead>
+                        <tbody><tr th:each="point : ${kpi.distribution}" th:attr="data-label=|Niveau ${point.niveau}|,data-value=${point.nombre}">
+                            <th scope="row" th:text="${point.niveau}"></th><td th:text="${point.nombre}"></td>
+                        </tr></tbody>
+                    </table>
+                </details>
+            </figure>
+            <figure class="panel graphique" data-chart="atteinte">
+                <h2>Évolution du taux d’atteinte</h2>
+                <p>Derniers résultats à la clôture de chaque mois, comparés aux objectifs actuels. Mois en cours arrêté à aujourd’hui.</p>
+                <p th:if="${kpi.evolution.isEmpty()}">Aucune évaluation datée jusqu’à aujourd’hui.</p>
+                <div class="zone-graphique" th:unless="${kpi.evolution.isEmpty()}" hidden>
+                    <canvas role="img" aria-label="Taux d’atteinte des objectifs par mois"></canvas>
+                </div>
+                <details th:unless="${kpi.evolution.isEmpty()}" open>
+                    <summary>Données du graphique</summary>
+                    <table class="table">
+                        <thead><tr><th scope="col">Mois</th><th scope="col">Atteints / évalués</th><th scope="col">Taux</th></tr></thead>
+                        <tbody><tr th:each="point : ${kpi.evolution}"
+                                   th:attr="data-label=${point.mois},data-value=${point.tauxAtteinte == null ? '' : point.tauxAtteinte},data-effectif=|${point.atteints} / ${point.evalues}|">
+                            <th scope="row" th:text="${point.mois}"></th>
+                            <td th:text="|${point.atteints} / ${point.evalues}|"></td>
+                            <td th:text="${point.tauxAtteinte == null ? '—' : #numbers.formatDecimal(point.tauxAtteinte, 1, 1, 'COMMA') + ' %'}"></td>
+                        </tr></tbody>
+                    </table>
+                </details>
+            </figure>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <h2>Progression des apprenants</h2>
+            <p>Le bilan utilise la dernière évaluation de chaque compétence évaluée.</p>
+        </div>
+        <p class="panel-empty" th:if="${tableau.bilans.isEmpty()}">Aucun apprenant enregistré.
+            <a th:href="@{/apprenants/nouveau}">Ajouter un apprenant</a>
+        </p>
+        <div class="table-responsive" th:unless="${tableau.bilans.isEmpty()}">
+            <table class="table align-middle">
+                <caption class="visually-hidden">Bilan actuel par apprenant</caption>
+                <thead><tr>
+                    <th scope="col">Apprenant</th><th scope="col" class="d-none d-md-table-cell">Filière</th>
+                    <th scope="col" class="score">Moyenne / 4</th><th scope="col" class="score">À renforcer</th>
+                </tr></thead>
+                <tbody>
+                <tr th:each="bilan : ${tableau.bilans}">
+                    <th scope="row">
+                        <a th:href="@{/apprenants/{id}/progression(id=${bilan.apprenant.id})}"
+                           th:text="${bilan.apprenant.nomComplet}"></a>
+                        <small class="d-block d-md-none secondary-line" th:text="${bilan.apprenant.filiere}"></small>
+                    </th>
+                    <td class="d-none d-md-table-cell" th:text="${bilan.apprenant.filiere}"></td>
+                    <td class="score" th:classappend="${bilan.moyenne == null} ? 'secondary-line'"
+                        th:text="${bilan.moyenne == null ? 'Non évalué' : #numbers.formatDecimal(bilan.moyenne, 1, 2, 'COMMA')}"></td>
+                    <td class="score"><span th:if="${bilan.competencesEvaluees > 0}"
+                              th:classappend="${bilan.sousObjectif > 0} ? 'ecart'"
+                              th:text="${bilan.sousObjectif}"></span>
+                        <span class="secondary-line" th:unless="${bilan.competencesEvaluees > 0}">—</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script defer th:src="@{/vendor/chartjs/chart.umd.min.js}"></script>
+    <script defer th:src="@{/js/indicateurs.js}"></script>
+</section>
+</html>

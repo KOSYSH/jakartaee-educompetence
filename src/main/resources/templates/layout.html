@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="page(titre, active, contenu)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${titre} · EduCompetence|">EduCompetence</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/educompetence.css}">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" th:href="@{/}">EduCompetence</a>
+        <nav aria-label="Navigation principale" class="site-nav" th:if="${connecte}">
+            <a th:href="@{/}" th:classappend="${active == 'dashboard'} ? 'active'"
+               th:attr="aria-current=${active == 'dashboard'} ? 'page' : null">Tableau de bord</a>
+            <a th:href="@{/apprenants}" th:classappend="${active == 'apprenants'} ? 'active'"
+               th:attr="aria-current=${active == 'apprenants'} ? 'page' : null">Apprenants</a>
+            <a th:href="@{/competences}" th:classappend="${active == 'competences'} ? 'active'"
+               th:attr="aria-current=${active == 'competences'} ? 'page' : null">Compétences</a>
+            <a th:href="@{/evaluations/nouvelle}" th:classappend="${active == 'evaluations'} ? 'active'"
+               th:attr="aria-current=${active == 'evaluations'} ? 'page' : null">Nouvelle évaluation</a>
+            <a th:if="${administrateur}" th:href="@{/comptes}" th:classappend="${active == 'comptes'} ? 'active'"
+               th:attr="aria-current=${active == 'comptes'} ? 'page' : null">Comptes</a>
+        </nav>
+        <form th:if="${connecte}" class="logout-form" th:action="@{/logout}" method="post">
+            <button type="submit">Se déconnecter</button>
+        </form>
+    </div>
+</header>
+<main class="workspace" id="contenu" tabindex="-1">
+    <div th:if="${succes}" class="alert alert-success" role="status" th:text="${succes}"></div>
+    <div th:if="${erreur}" class="alert alert-danger" role="alert" th:text="${erreur}"></div>
+    <th:block th:replace="${contenu}"></th:block>
+</main>
+</body>
+</html>

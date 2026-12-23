@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page('Accès refusé', '', ~{::section})}">
+<section>
+    <header class="page-header"><h1>Accès refusé</h1></header>
+    <p>Votre compte ne peut pas accéder à cette page.</p>
+    <a th:href="@{/}">Retour au tableau de bord</a>
+</section>
+</html>

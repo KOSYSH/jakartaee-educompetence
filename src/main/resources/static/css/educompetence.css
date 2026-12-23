@@ -1,0 +1,359 @@
+:root {
+    --ink: #202a35;
+    --muted: #4e5a67;
+    --blue: #244870;
+    --blue-dark: #142e4a;
+    --line: #c3ceda;
+    --rule: #dce3eb;
+    --paper: #fff;
+    --desk: #f4f6f9;
+    --gap: #8f392c;
+    --gap-paper: #fcf4ef;
+    --page-width: 69rem;
+    --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+body {
+    background: var(--desk);
+    color: var(--ink);
+    font-family: "Trebuchet MS", "Liberation Sans", sans-serif;
+}
+
+a {
+    color: var(--blue);
+    text-underline-offset: .2em;
+}
+
+a:hover { color: var(--blue-dark); }
+
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.site-header :focus-visible { outline-color: var(--paper); }
+
+.skip-link {
+    position: fixed;
+    z-index: 2;
+    inset: .5rem auto auto .5rem;
+    padding: .6rem 1rem;
+    background: var(--paper);
+    transform: translateY(-160%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+    border-bottom: 1px solid var(--blue-dark);
+    background: var(--blue-dark);
+}
+
+.header-inner, .workspace {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.header-inner {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 4vw, 2.75rem);
+}
+
+.brand {
+    display: block;
+    padding-block: .85rem;
+    color: var(--paper);
+    font: 700 1.32rem Georgia, "Bitstream Charter", serif;
+    text-decoration: none;
+}
+
+.brand:hover { color: var(--paper); }
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 .35rem;
+}
+
+.site-nav a {
+    display: block;
+    padding: .9rem .65rem .75rem;
+    border-bottom: 3px solid transparent;
+    color: #d4e1ef;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-nav a:hover { background: #213e5f; color: var(--paper); }
+
+.site-nav a.active {
+    border-bottom-color: #a8c8e9;
+    color: var(--paper);
+}
+
+.workspace { padding-block: clamp(1.5rem, 4vw, 3.1rem); }
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .8rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+h1, h2 {
+    margin: 0;
+    color: var(--blue-dark);
+    font-family: Georgia, "Bitstream Charter", serif;
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.page-header p, .panel-heading p {
+    margin: .35rem 0 0;
+    color: var(--muted);
+    font-size: .95rem;
+}
+
+.panel {
+    border: 1px solid var(--line);
+    background: var(--paper);
+}
+
+.panel-heading, .panel-empty, .search { padding: 1rem 1.15rem; }
+.panel-empty { margin: 0; color: var(--muted); }
+
+.registre-totaux {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 1.6rem;
+    padding: .95rem 0;
+    border-block: 1px solid var(--line);
+    color: var(--muted);
+    font-size: .86rem;
+}
+
+.registre-totaux div { padding-inline: clamp(.7rem, 2vw, 1.2rem); }
+.registre-totaux div + div { border-inline-start: 1px solid var(--line); }
+.registre-totaux dt { font-weight: 600; }
+.registre-totaux dd {
+    margin: .2rem 0 0;
+    color: var(--blue-dark);
+    font-size: 1.75rem;
+    line-height: 1.1;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.registre-totaux .total-ecarts dd { color: var(--gap); }
+
+.progression-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .35rem 1.25rem;
+}
+
+.bilan-moyenne strong {
+    margin-left: .35rem;
+    color: var(--blue-dark);
+    font-size: 1.15rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.panel .table {
+    margin: 0;
+    --bs-table-color: var(--ink);
+}
+
+.panel .table :is(th, td) {
+    padding: .85rem .75rem;
+    border-color: var(--rule);
+    overflow-wrap: anywhere;
+}
+
+.panel .table thead th {
+    border-block: 1px solid var(--line);
+    background: #eaf0f6;
+    color: var(--blue);
+    font-size: .84rem;
+}
+
+.panel .table thead th.score { overflow-wrap: normal; }
+
+.panel .table tr > :first-child { padding-left: 1.15rem; }
+.panel .table tr > :last-child { padding-right: 1.15rem; }
+.panel .table tbody tr:last-child > * { border-bottom: 0; }
+
+.score {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+td.score { font-weight: 650; }
+.echelle-maitrise {
+    display: flex;
+    justify-content: center;
+    gap: .18rem;
+    margin-top: .25rem;
+}
+
+.echelle-maitrise span {
+    width: .63rem;
+    height: .25rem;
+    border: 1px solid #8594a3;
+}
+
+.echelle-maitrise .acquis { background: var(--blue); border-color: var(--blue); }
+.ligne-ecart .echelle-maitrise .acquis { background: var(--gap); border-color: var(--gap); }
+.bilan-table .score, .historique-table .score { width: 8rem; }
+.bilan-statut { width: 12rem; }
+
+.secondary-line {
+    color: var(--muted);
+    font-size: .86rem;
+    font-weight: 400;
+}
+
+.ligne-ecart > * { --bs-table-bg: var(--gap-paper); }
+.ligne-ecart > :first-child { box-shadow: inset 3px 0 var(--gap); }
+.ecart { color: var(--gap); font-weight: 700; }
+
+.resultat {
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.resultat.ecart { color: var(--gap); }
+.resultat.atteint { color: #2e5941; }
+.mobile-resultat { display: none; }
+
+.date-evaluation { width: 9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.commentaire { max-width: 62ch; margin-top: .2rem; color: var(--muted); }
+
+.btn {
+    --bs-btn-border-radius: .22rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--blue);
+    --bs-btn-border-color: var(--blue);
+    --bs-btn-hover-bg: var(--blue-dark);
+    --bs-btn-hover-border-color: var(--blue-dark);
+    --bs-btn-active-bg: var(--blue-dark);
+    --bs-btn-active-border-color: var(--blue-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--blue);
+    --bs-btn-border-color: #7a8999;
+    --bs-btn-hover-bg: var(--blue);
+    --bs-btn-hover-border-color: var(--blue);
+    --bs-btn-active-bg: var(--blue-dark);
+    --bs-btn-active-border-color: var(--blue-dark);
+}
+
+.form-control, .form-select { border-radius: .22rem; border-color: #87939e; }
+.form-control:focus, .form-select:focus { border-color: var(--blue); box-shadow: 0 0 0 .15rem #263f5b33; }
+.form-panel { max-width: 49rem; padding: clamp(1rem, 3vw, 1.75rem); }
+.form-label { font-weight: 600; }
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem;
+}
+
+.search :is(.form-control, .form-select) { max-width: 24rem; }
+.optional { color: var(--muted); font-size: .85rem; font-weight: 400; }
+.back-link { display: inline-block; margin-bottom: .65rem; }
+.detail-list { margin-bottom: 1.25rem; }
+.detail-list dd, .preserve-lines { overflow-wrap: anywhere; }
+.preserve-lines { white-space: pre-wrap; }
+
+@media (max-width: 767.98px) {
+    .header-inner { flex-direction: column; }
+    .brand { padding-bottom: .15rem; }
+    .site-nav { gap: 0 .25rem; }
+    .site-nav a { padding: .65rem .4rem; }
+    .panel-heading, .panel-empty, .search { padding: .85rem; }
+    .panel .table :is(th, td) { padding: .7rem .45rem; }
+    .panel .table tr > :first-child { padding-left: .85rem; }
+    .panel .table tr > :last-child { padding-right: .85rem; }
+    .bilan-table .score, .historique-table .score, .date-evaluation { width: auto; }
+    .bilan-table .bilan-statut { display: none; }
+    .mobile-resultat { display: block; margin-top: .2rem; }
+    .historique-table { font-size: .9rem; }
+}
+
+@media (max-width: 540px) {
+    .header-inner { align-items: stretch; }
+    .brand { align-self: flex-start; }
+    .site-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .registre-totaux { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+    .registre-totaux div { padding-block: .72rem; }
+    .registre-totaux div:nth-child(3) { border-inline-start: 0; }
+    .registre-totaux div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 420px) {
+    .search :is(.form-control, .form-select) { flex-basis: 100%; max-width: none; }
+}
+
+.login-panel { max-width: 28rem; }
+
+.logout-form { margin: .4rem 0 .5rem auto; }
+.logout-form button {
+    padding: .45rem .55rem;
+    border: 1px solid #5e7793;
+    background: transparent;
+    color: var(--paper);
+    font-size: .86rem;
+}
+.logout-form button:hover { background: #213e5f; }
+
+.indicateurs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.indicateurs small { display: block; margin-top: .35rem; }
+.grille-graphiques {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+.graphique { padding: 1.05rem 1.15rem; margin-bottom: 0; min-width: 0; }
+.graphique p { margin: .4rem 0; color: var(--muted); font-size: .9rem; }
+.zone-graphique { position: relative; height: 14rem; margin-block: .8rem; overflow: clip; }
+.graphique summary { width: fit-content; color: var(--blue); font-size: .9rem; cursor: pointer; }
+.graphique h3 { font: 700 1.18rem Georgia, "Bitstream Charter", serif; color: var(--blue-dark); }
+.historique-graphique { border-top: 1px solid var(--rule); }
+.modification-evaluation { display: inline-block; margin-left: .5rem; font-size: .87rem; }
+
+@media (min-width: 701px) {
+    .grille-graphiques .graphique > p:first-of-type { min-height: 2.7rem; }
+}
+@media (max-width: 700px) {
+    .grille-graphiques { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 540px) {
+    .indicateurs { grid-template-columns: minmax(0, 1fr); }
+    .indicateurs div + div { border-inline-start: 0; border-top: 1px solid var(--line); }
+    .logout-form { margin-left: 0; }
+    .zone-graphique { height: 12rem; }
+}

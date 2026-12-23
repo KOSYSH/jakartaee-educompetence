@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: page(${apprenant.nomComplet}, 'apprenants', ~{::section})}">
+<section>
+    <a class="back-link" th:href="@{/apprenants}">← Apprenants</a>
+    <header class="page-header">
+        <h1 th:text="${apprenant.nomComplet}"></h1>
+        <a class="btn btn-primary" th:href="@{/apprenants/{id}/progression(id=${apprenant.id})}">Voir la progression</a>
+    </header>
+    <div class="panel form-panel">
+        <dl class="detail-list">
+            <dt>Filière</dt><dd th:text="${apprenant.filiere}"></dd>
+            <dt>Adresse électronique</dt><dd th:text="${apprenant.email}"></dd>
+        </dl>
+        <div class="form-actions">
+            <a class="btn btn-outline-primary" th:href="@{/apprenants/{id}/modifier(id=${apprenant.id})}">Modifier</a>
+            <form method="post" th:action="@{/apprenants/{id}/supprimer(id=${apprenant.id})}"
+                  onsubmit="return confirm('Supprimer cet apprenant ?')">
+                <button type="submit" class="btn btn-outline-danger">Supprimer</button>
+            </form>
+        </div>
+    </div>
+</section>
+</html>
