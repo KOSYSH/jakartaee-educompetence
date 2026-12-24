@@ -14,7 +14,11 @@ Dans la configuration de `EduCompetenceApplication`, renseigner `EDU_DB_URL`, `E
 
 ![Tableau de bord EduCompetence avec les indicateurs et les graphiques](captures/01-tableau-de-bord.jpg)
 
-Le tableau présente les effectifs, les écarts au niveau attendu et le taux d’atteinte. Les indicateurs utilisent le dernier résultat de chaque couple apprenant–compétence. Le bouton **Exporter le PDF** génère le rapport du tableau.
+Le tableau présente les effectifs, les écarts au niveau attendu et le taux d’atteinte. Les indicateurs utilisent le dernier résultat de chaque couple apprenant–compétence.
+
+![Rapport du tableau de bord exporté en PDF et ouvert dans Okular](captures/07-export-pdf-tableau-de-bord.jpg)
+
+**Exporter le PDF** télécharge les indicateurs, la progression des apprenants et l’évolution du taux d’atteinte.
 
 ## Gérer les apprenants et les compétences
 
@@ -40,4 +44,4 @@ Le bilan compare le dernier niveau obtenu avec le niveau attendu. Les compétenc
 
 ![Nouvelle évaluation visible dans l’historique avec MySQL](captures/06-evaluation-enregistree-mysql.jpg)
 
-Le contrôle sur MySQL 8 confirme que la nouvelle évaluation est enregistrée et visible dans l’historique. La vérification a aussi confirmé l’export PDF du tableau de bord.
+Sur MySQL 8, la nouvelle évaluation apparaît dans l’historique.
